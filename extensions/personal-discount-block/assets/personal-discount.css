@@ -1,0 +1,18 @@
+.pd-card {
+    border: 1px solid rgba(0, 0, 0, .08);
+    padding: 14px;
+    border-radius: 10px;
+}
+
+.pd-title {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.pd-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 8px;
+    text-decoration: none;
+}

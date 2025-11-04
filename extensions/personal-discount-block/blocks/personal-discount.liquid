@@ -1,0 +1,45 @@
+{{ 'personal-discount.css' | asset_url | stylesheet_tag }}
+
+<div class="pd-card">
+  {%- assign discount_code = blank -%}
+  {%- if customer and customer.metafields.loyalty and customer.metafields.loyalty.discount_code != blank -%}
+    {%- assign discount_code = customer.metafields.loyalty.discount_code.value | strip -%}
+  {%- endif -%}
+
+  {%- assign fallback_text = block.settings.fallback_text | default: 'У вас доступна персональна знижка в checkout' -%}
+  {%- assign checkout_link = block.settings.checkout_link | default: '/checkout' -%}
+  {%- if discount_code != blank -%}
+    {%- assign checkout_link = '/checkout?discount=' | append: discount_code -%}
+  {%- endif -%}
+
+  <p class="pd-title">
+    {%- if discount_code != blank -%}
+      Код знижки({{ discount_code }}) застосуємо автоматично на кроці checkout
+    {%- else -%}
+      {{ fallback_text }}
+    {%- endif -%}
+  </p>
+
+  <a href="{{ checkout_link }}" class="pd-btn">Перейти до checkout</a>
+</div>
+
+{% schema %}
+{
+  "name": "Personal discount card",
+  "target": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "fallback_text",
+      "label": "Текст за замовчуванням",
+      "default": "У вас доступна персональна знижка в checkout"
+    },
+    {
+      "type": "text",
+      "id": "checkout_link",
+      "label": "Куди веде кнопка (можна відносний шлях)",
+      "default": "/checkout"
+    }
+  ]
+}
+{% endschema %}
