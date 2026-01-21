@@ -1,0 +1,17 @@
+# Learn more about configuring your checkout UI extension:
+# https://shopify.dev/docs/api/checkout-ui-extensions/latest/configuration
+
+api_version = "2025-04"
+
+[[extensions]]
+name = "checkout-promises"
+handle = "checkout-promises"
+type = "ui_extension"
+uid = "5c9b5a10-5bd5-4c7d-bc3e-4f4d808d9f2a"
+
+[[extensions.targeting]]
+module = "./src/Checkout.jsx"
+target = "purchase.checkout.block.render"
+
+[extensions.capabilities]
+api_access = true

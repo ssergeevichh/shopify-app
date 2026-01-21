@@ -1,17 +1,22 @@
 {{ 'personal-discount.css' | asset_url | stylesheet_tag }}
 
+{% liquid
+  assign loyalty = customer.metafields.loyalty
+  assign discount_code = blank
+
+  if customer and loyalty and loyalty.discount_code != blank
+    assign discount_code = loyalty.discount_code.value | strip
+  endif
+
+  assign fallback_text = block.settings.fallback_text | default: 'У вас доступна персональна знижка в checkout'
+  assign checkout_link = block.settings.checkout_link | default: '/checkout'
+
+  if discount_code != blank
+    assign checkout_link = '/checkout?discount=' | append: discount_code
+  endif
+%}
+
 <div class="pd-card">
-  {%- assign discount_code = blank -%}
-  {%- if customer and customer.metafields.loyalty and customer.metafields.loyalty.discount_code != blank -%}
-    {%- assign discount_code = customer.metafields.loyalty.discount_code.value | strip -%}
-  {%- endif -%}
-
-  {%- assign fallback_text = block.settings.fallback_text | default: 'У вас доступна персональна знижка в checkout' -%}
-  {%- assign checkout_link = block.settings.checkout_link | default: '/checkout' -%}
-  {%- if discount_code != blank -%}
-    {%- assign checkout_link = '/checkout?discount=' | append: discount_code -%}
-  {%- endif -%}
-
   <p class="pd-title">
     {%- if discount_code != blank -%}
       Код знижки({{ discount_code }}) застосуємо автоматично на кроці checkout
